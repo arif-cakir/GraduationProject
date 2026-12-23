@@ -6,14 +6,16 @@ Does switching from Skip-gram to continuous bag of words (CBOW) change which lan
 
 **Italian changed groups.** In the saved Skip-gram tree, Italian joins the Dutch–English–German group before Finnish does. In the CBOW tree, Italian and Finnish form a separate pair.
 
-![Dutch and English pair up and then join German in both trees. Only CBOW pairs Italian with Finnish.](docs/language-trees.svg)
+| [Skip-gram](docs/skip-gram.png) | [CBOW](docs/cbow.png) |
+| :---: | :---: |
+| ![Skip-gram dendrogram. Finnish joins the other four languages last.](docs/skip-gram.png) | ![CBOW dendrogram. Finnish and Italian form their own cluster.](docs/cbow.png) |
 
-*The branches show groupings only. The original plots, including merge distances, appear at the end of the [notebook](Application.ipynb).*
+*Figures 6 and 7 from the original 2023 notebook. Select either plot to see the full-size axes and labels.*
 
 ## How I compared the texts
 
 1. **Select words.** I tokenized the texts and removed stopwords with NLTK, then used pandas to select the 50 most frequent remaining words per language.
-2. **Build representations.** I used SimAlign with multilingual BERT to compare each list with English, then trained separate 50-dimensional Skip-gram and CBOW models in Gensim. With this input format, Gensim reads each word as a sequence of characters.
+2. **Build representations.** I used SimAlign with multilingual BERT to compare each list with English, then trained separate 50-dimensional Skip-gram and CBOW models in Gensim. Each word is split into characters to preserve the original model inputs.
 3. **Compare trees.** I flattened each model’s vectors and computed cosine similarities with scikit-learn. SciPy’s Ward linkage grouped texts with similar rows in the resulting matrix.
 
 These trees describe one experiment on five texts. The editions cover different passages, and the models have independent coordinate systems. The groupings alone cannot establish language ancestry.
@@ -39,12 +41,12 @@ jupyter lab Application.ipynb
 
 On Windows PowerShell, activate the environment with `.venv\Scripts\Activate.ps1`. The first run downloads multilingual BERT for SimAlign.
 
-**Reproducibility.** A Python 3.12 rerun completed with different groupings. The diagram above and the saved outputs show the original 2023 run.
+The plots above come from the 2023 experiment. A rerun with Python 3.12 produced different groupings.
 
 ## Thesis and follow-up
 
 **Arif Çakır** · Mathematics Engineering, Istanbul Technical University · June 2023
 
-The [thesis](Word%20Embeddings%20and%20Language%20Trees.pdf) introduces the experiment on page 14 and discusses the results on page 26. The [LaTeX source](tex/GradProject.tex) and [original notebook export](docs/Application.html) are also available.
+The [thesis](Word%20Embeddings%20and%20Language%20Trees.pdf) introduces the experiment on page 14 and discusses the results on page 26.
 
 In the [follow-up study](https://github.com/arif-cakir/Word-Embeddings-and-Phylogenetic-Trees), I applied the same clustering idea to bacterial DNA and compared the trees with a taxonomy reference.

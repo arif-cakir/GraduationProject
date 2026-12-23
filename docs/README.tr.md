@@ -6,9 +6,11 @@ Dante’nin *İlahi Komedya* eserinden alınan metinler, Word2Vec modelinin eği
 
 **En belirgin fark İtalyancanın yeriydi.** İki ağaçta da önce Felemenkçe ve İngilizce eşleşti, ardından Almanca bu gruba katıldı. Skip-gram ağacında gruba önce İtalyanca, en son Fince katıldı. CBOW ağacında ise İtalyanca ve Fince ayrı bir ikili oluşturdu.
 
-![İki ağaçta da Felemenkçe, İngilizce ve Almanca birlikte gruplanıyor. İtalyanca ile Fince yalnızca CBOW ağacında eşleşiyor.](language-trees.svg)
+| [Skip-gram](skip-gram.png) | [CBOW](cbow.png) |
+| :---: | :---: |
+| ![Skip-gram ağacında Fince gruba son katılan dil.](skip-gram.png) | ![CBOW ağacında Fince ve İtalyanca birlikte kümeleniyor.](cbow.png) |
 
-*Şema grupları gösteriyor. Birleşme mesafelerini içeren özgün grafikler [notebook’un](../Application.ipynb) sonunda yer alıyor.*
+*2023 tarihli notebook’tan alınan 6. ve 7. grafikler. Eksenleri ve etiketleri tam boyutta görmek için grafiklere tıklayabilirsin.*
 
 ## Yöntem
 
@@ -18,7 +20,7 @@ Metinler eserin farklı bölümlerini kapsıyor. Ayrıca ilk uygulamada Gensim h
 
 ## Projeyi inceleme
 
-Tabloları ve grafikleri görmek için kurulum gerekmiyor. Analizi yeniden çalıştırmak için [kurulum adımlarını](../README.md#run-the-notebook) izleyebilirsin. Python 3.12 ile tekrarlanan deneyde bazı gruplar değişti. Yukarıdaki şema ve notebook’taki kayıtlı çıktılar 2023’teki deneye ait.
+Tabloları ve grafikleri görmek için kurulum gerekmiyor. Analizi yeniden çalıştırmak için [kurulum adımlarını](../README.md#run-the-notebook) izleyebilirsin. Python 3.12 ile tekrarlanan deneyde bazı gruplar değişti.
 
 [Tezin](../Word%20Embeddings%20and%20Language%20Trees.pdf) 14. sayfasında deney, 26. sayfasında bulgular anlatılıyor.
 

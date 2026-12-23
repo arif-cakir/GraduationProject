@@ -2,22 +2,3 @@
 .ipynb_checkpoints/
 __pycache__/
 .venv/
-
-# LaTeX build files
-tex/*.aux
-tex/*.bbl
-tex/*.bcf
-tex/*.blg
-tex/*.dvi
-tex/*.fdb_latexmk
-tex/*.fff
-tex/*.fls
-tex/*.idx
-tex/*.log
-tex/*.out
-tex/*.run.xml
-tex/*.synctex.gz
-tex/*.toc
-
-# The submitted report is at the root. Keep the appendix in tex/Application.pdf.
-tex/GradProject.pdf
